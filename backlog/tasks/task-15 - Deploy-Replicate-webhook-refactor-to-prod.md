@@ -1,9 +1,10 @@
 ---
 id: TASK-15
 title: Deploy Replicate webhook refactor to prod
-status: To Do
+status: Done
 assignee: []
-created_date: '2026-05-15 22:42'
+created_date: '2026-05-15T22:42:00Z'
+updated_date: '2026-12-05T12:17:28Z'
 labels:
   - deploy
   - replicate
@@ -46,8 +47,14 @@ Fallback for debugging: if every webhook returns 401 ("Rejected Replicate webhoo
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 REPLICATE_WEBHOOK_SECRET is set on fly (verify with flyctl secrets list)
-- [ ] #2 flyctl deploy succeeds and the webhook_refactor migration is applied
-- [ ] #3 End-to-end: one drawing produces one sketch that reaches state=:succeeded with a processed image
+- [x] #2 flyctl deploy succeeds and the webhook_refactor migration is applied
+- [x] #3 End-to-end: one drawing produces one sketch that reaches state=:succeeded with a processed image
 - [ ] #4 flyctl logs shows no :invalid_signature rejections and no Unexpected output shape errors during the e2e test
 - [ ] #5 The Sweeper does not log warnings about stuck sketches under normal operation
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: the webhook refactor (e8b58a2) deployed via CI from 2026-05-16, boot migrations added in b3a608e, and the 2026-05-19 tuning commits (e12fe59, 9990801) show the pipeline running end to end in prod. AC5 superseded: the timeout Sweeper became a Replicate reconciler in 9990801. AC1 and AC4 (webhook secret set, no signature rejections in logs) could not be verified from the repo.
+<!-- SECTION:NOTES:END -->

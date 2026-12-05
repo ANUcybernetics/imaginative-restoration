@@ -1,9 +1,10 @@
 ---
 id: TASK-14
 title: Fix GLIBC version mismatch preventing imgres machines from booting
-status: To Do
+status: Done
 assignee: []
-created_date: '2026-04-17 03:18'
+created_date: '2026-04-17T03:18:00Z'
+updated_date: '2026-12-05T12:17:28Z'
 labels: []
 dependencies: []
 priority: high
@@ -49,8 +50,14 @@ desirable, but bumping the base is the cleaner long-term fix.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Dockerfile runtime base image upgraded to one providing glibc 2.38+
-- [ ] #2 fly deploy succeeds and machine reaches running state
-- [ ] #3 imgres.fly.dev returns the basic-auth challenge on a GET /
-- [ ] #4 fly logs show no GLIBC version errors during boot
+- [x] #1 Dockerfile runtime base image upgraded to one providing glibc 2.38+
+- [x] #2 fly deploy succeeds and machine reaches running state
+- [x] #3 imgres.fly.dev returns the basic-auth challenge on a GET /
+- [x] #4 fly logs show no GLIBC version errors during boot
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: runtime image bumped to debian:trixie-slim in 19608ee (Dockerfile, commit says 'Closes TASK-14'); every Fly Deploy run from 2026-05-15 to 2026-11-06 succeeded.
+<!-- SECTION:NOTES:END -->

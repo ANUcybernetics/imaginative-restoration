@@ -3,7 +3,8 @@ id: TASK-16
 title: Shrink imgres Fly volume from 50 GB to 30 GB
 status: To Do
 assignee: []
-created_date: '2026-05-17 05:25'
+created_date: '2026-05-17T05:25:00Z'
+updated_date: '2026-12-05T12:17:34Z'
 labels:
   - infra
   - fly
@@ -108,3 +109,9 @@ opportunistically.
 - [ ] #3 Old 50 GB volume destroyed
 - [ ] #4 Any staging artefacts in Tigris cleaned up
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: unstarted since 2026-05-17, low priority (about $18/year), and the project has since gone quiet (Fly Deploy workflow disabled, imgres.fly.dev not answering on 2026-12-05). Restore it if the app stays up and a maintenance window comes.
+<!-- SECTION:NOTES:END -->
