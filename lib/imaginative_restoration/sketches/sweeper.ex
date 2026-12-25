@@ -22,7 +22,7 @@ defmodule ImaginativeRestoration.Sketches.Sweeper do
   require Ash.Query
   require Logger
 
-  @default_sweep_interval_ms :timer.seconds(30)
+  @default_sweep_interval_ms to_timeout(second: 30)
   @stale_after_seconds 60
 
   defp sweep_interval_ms do
@@ -34,7 +34,7 @@ defmodule ImaginativeRestoration.Sketches.Sweeper do
   end
 
   @doc "Run the sweep synchronously. Used in tests."
-  def sweep_now, do: GenServer.call(__MODULE__, :sweep, :timer.seconds(30))
+  def sweep_now, do: GenServer.call(__MODULE__, :sweep, to_timeout(second: 30))
 
   @impl true
   def init(_opts) do
@@ -57,11 +57,12 @@ defmodule ImaginativeRestoration.Sketches.Sweeper do
   defp schedule_sweep, do: Process.send_after(self(), :sweep, sweep_interval_ms())
 
   defp do_sweep do
-    cutoff = DateTime.add(DateTime.utc_now(), -@stale_after_seconds, :second)
+    cutoff = DateTime.shift(DateTime.utc_now(), second: -@stale_after_seconds)
 
     case fetch_stale(cutoff) do
       {:ok, stale} ->
-        Enum.reduce(stale, %{advanced: 0, retried: 0, failed: 0, still_running: 0, ignored: 0, errored: 0}, fn sketch, acc ->
+        Enum.reduce(stale, %{advanced: 0, retried: 0, failed: 0, still_running: 0, ignored: 0, errored: 0}, fn sketch,
+                                                                                                               acc ->
           outcome = reconcile(sketch)
           Map.update!(acc, outcome, &(&1 + 1))
         end)
@@ -91,9 +92,7 @@ defmodule ImaginativeRestoration.Sketches.Sweeper do
         end
 
       {:error, reason} ->
-        Logger.warning(
-          "Sketch #{sketch.id}: failed to fetch prediction #{sketch.prediction_id}: #{inspect(reason)}"
-        )
+        Logger.warning("Sketch #{sketch.id}: failed to fetch prediction #{sketch.prediction_id}: #{inspect(reason)}")
 
         :errored
     end
@@ -115,7 +114,7 @@ defmodule ImaginativeRestoration.Sketches.Sweeper do
      Sketch
      |> Ash.Query.for_read(:read)
      |> Ash.Query.filter(state in [:generating, :removing_background] and updated_at < ^cutoff)
-     |> Ash.read!(timeout: :timer.seconds(5))}
+     |> Ash.read!(timeout: to_timeout(second: 5))}
   rescue
     e -> {:error, Exception.message(e)}
   end

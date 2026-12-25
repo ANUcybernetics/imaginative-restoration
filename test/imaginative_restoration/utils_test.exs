@@ -2,8 +2,11 @@ defmodule ImaginativeRestoration.UtilsTest do
   use ImaginativeRestoration.DataCase
 
   alias ImaginativeRestoration.Utils
+  alias Vix.Vips.Image
 
-  @png_bytes Base.decode64!("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=")
+  @png_bytes Base.decode64!(
+               "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+             )
   @png_dataurl "data:image/png;base64," <> Base.encode64(@png_bytes)
 
   describe "data URL helpers" do
@@ -20,11 +23,11 @@ defmodule ImaginativeRestoration.UtilsTest do
 
   describe "to_image!/1" do
     test "accepts a data URL" do
-      assert %Vix.Vips.Image{} = Utils.to_image!(@png_dataurl)
+      assert %Image{} = Utils.to_image!(@png_dataurl)
     end
 
     test "accepts raw bytes" do
-      assert %Vix.Vips.Image{} = Utils.to_image!(@png_bytes)
+      assert %Image{} = Utils.to_image!(@png_bytes)
     end
   end
 
@@ -58,7 +61,7 @@ defmodule ImaginativeRestoration.UtilsTest do
         |> Ash.Changeset.force_change_attribute(:state, :succeeded)
         |> Ash.create!()
 
-      assert [^succeeded] = Utils.recent_sketches(1) |> normalise(succeeded)
+      assert [^succeeded] = 1 |> Utils.recent_sketches() |> normalise(succeeded)
     end
   end
 

@@ -1,5 +1,7 @@
 import Config
 
+alias ImaginativeRestoration.AI.Replicate
+
 config :imaginative_restoration, ImaginativeRestoration.Repo,
   database: Path.expand("../imaginative_restoration_test.db", __DIR__),
   pool_size: 5,
@@ -14,6 +16,13 @@ config :imaginative_restoration, ImaginativeRestorationWeb.Endpoint,
   secret_key_base: "Sa/NkY7mcze1duwlfbIO6Kj9Iqx3JuJMURw1Jl5t0CCopSJwUalMbqMBNDGKvVRR",
   server: false
 
+# Route Replicate HTTP calls through Req.Test so tests can stub responses.
+# `retry: false` keeps the default 5xx-retry from making tests slow when we
+# deliberately stub an HTTP error.
+config :imaginative_restoration, Replicate,
+  plug: {Req.Test, Replicate},
+  retry: false
+
 # Operating hours wide open during tests so AppLive/Watchdog assertions don't
 # flap with wall-clock time. OperatingHours has its own tests for the real
 # rules.
@@ -26,18 +35,10 @@ config :imaginative_restoration,
     blackout_ranges: []
   ]
 
-config :imaginative_restoration, webhook_base_url: "http://localhost:4002"
-
-# Route Replicate HTTP calls through Req.Test so tests can stub responses.
-# `retry: false` keeps the default 5xx-retry from making tests slow when we
-# deliberately stub an HTTP error.
-config :imaginative_restoration, ImaginativeRestoration.AI.Replicate,
-  plug: {Req.Test, ImaginativeRestoration.AI.Replicate},
-  retry: false
-
 # Effectively disable the sweeper's periodic timer in tests — `sweep_now/0`
 # still works for explicit invocation.
-config :imaginative_restoration, sweeper_interval_ms: :timer.hours(1)
+config :imaginative_restoration, sweeper_interval_ms: to_timeout(hour: 1)
+config :imaginative_restoration, webhook_base_url: "http://localhost:4002"
 
 # Print only warnings and errors during test
 config :logger, level: :warning

@@ -26,8 +26,7 @@ defmodule ImaginativeRestorationWeb.AppLive do
     <div class="relative flex items-center justify-center size-full">
       <div class="w-full max-w-[calc(100vh*4/3)] aspect-[4/3]">
         <div class="relative w-full h-full">
-          <canvas id="sketch-canvas" phx-hook="SketchCanvas" class="w-full h-full object-contain">
-          </canvas>
+          <canvas id="sketch-canvas" phx-hook="SketchCanvas" class="w-full h-full object-contain"></canvas>
         </div>
         <div :if={@capture?} class="absolute top-[100px] left-[350px] flex gap-8 h-[120px]">
           <!-- Live webcam feed -->
@@ -39,8 +38,8 @@ defmodule ImaginativeRestorationWeb.AppLive do
               camera_error={@camera_error}
             />
           </div>
-          
-    <!-- Recent processed images -->
+
+          <!-- Recent processed images -->
           <div :for={image <- @recent_images} class="relative h-full aspect-[4/3]">
             <img
               src={Sketch.display_url(image)}

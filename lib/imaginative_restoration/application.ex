@@ -33,5 +33,4 @@ defmodule ImaginativeRestoration.Application do
     ImaginativeRestorationWeb.Endpoint.config_change(changed, removed)
     :ok
   end
-
 end

@@ -3,6 +3,8 @@ defmodule ImaginativeRestorationWeb.AppComponents do
 
   use Phoenix.Component
 
+  alias ImaginativeRestoration.Sketches.Sketch
+
   attr :class, :string, default: nil
   attr :capture_interval, :integer, default: 60_000
   attr :show_full_frame, :boolean, default: false
@@ -50,8 +52,6 @@ defmodule ImaginativeRestorationWeb.AppComponents do
     </div>
     """
   end
-
-  alias ImaginativeRestoration.Sketches.Sketch
 
   def sketch(assigns) do
     ~H"""

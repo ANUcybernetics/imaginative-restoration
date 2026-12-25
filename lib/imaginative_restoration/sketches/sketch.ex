@@ -26,6 +26,7 @@ defmodule ImaginativeRestoration.Sketches.Sketch do
     notifiers: [Ash.Notifier.PubSub]
 
   alias ImaginativeRestoration.AI.Pipeline
+  alias ImaginativeRestoration.Sketches.Sketch.Changes.BumpRetryCount
   alias ImaginativeRestoration.Utils
 
   sqlite do
@@ -113,7 +114,7 @@ defmodule ImaginativeRestoration.Sketches.Sketch do
     update :retry_generation do
       require_atomic? false
 
-      change ImaginativeRestoration.Sketches.Sketch.Changes.BumpRetryCount
+      change BumpRetryCount
       change {Pipeline, stage: :submit_generation}
       change transition_state(:generating)
     end
@@ -121,7 +122,7 @@ defmodule ImaginativeRestoration.Sketches.Sketch do
     update :retry_bg_removal do
       require_atomic? false
 
-      change ImaginativeRestoration.Sketches.Sketch.Changes.BumpRetryCount
+      change BumpRetryCount
       change {Pipeline, stage: :submit_bg_removal}
       change transition_state(:removing_background)
     end

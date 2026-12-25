@@ -40,17 +40,17 @@ defmodule ImaginativeRestoration.Sketches.SweeperTest do
     end
 
     test "ignores terminal-state sketches" do
-      stuck_at = DateTime.add(DateTime.utc_now(), -600, :second)
+      stuck_at = DateTime.shift(DateTime.utc_now(), minute: -10)
 
       _ok = create_sketch_in_state(:succeeded, updated_at: stuck_at)
       _failed = create_sketch_in_state(:failed, updated_at: stuck_at)
 
       assert %{} = result = Sweeper.sweep_now()
-      assert Map.values(result) |> Enum.sum() == 0
+      assert result |> Map.values() |> Enum.sum() == 0
     end
 
     test "skips stale sketches with no prediction_id" do
-      stuck_at = DateTime.add(DateTime.utc_now(), -600, :second)
+      stuck_at = DateTime.shift(DateTime.utc_now(), minute: -10)
       sketch = create_sketch_in_state(:generating, updated_at: stuck_at, prediction_id: nil)
 
       assert %{ignored: 1} = Sweeper.sweep_now()
@@ -61,7 +61,7 @@ defmodule ImaginativeRestoration.Sketches.SweeperTest do
     end
 
     test "advances a stuck :generating sketch when Replicate reports succeeded" do
-      stuck_at = DateTime.add(DateTime.utc_now(), -600, :second)
+      stuck_at = DateTime.shift(DateTime.utc_now(), minute: -10)
       sketch = create_sketch_in_state(:generating, updated_at: stuck_at)
 
       Req.Test.stub(Replicate, fn
@@ -80,7 +80,7 @@ defmodule ImaginativeRestoration.Sketches.SweeperTest do
     end
 
     test "retries a stuck :generating sketch when Replicate reports failed (retry available)" do
-      stuck_at = DateTime.add(DateTime.utc_now(), -600, :second)
+      stuck_at = DateTime.shift(DateTime.utc_now(), minute: -10)
       sketch = create_sketch_in_state(:generating, updated_at: stuck_at, retry_count: 0)
 
       Req.Test.stub(Replicate, fn
@@ -101,7 +101,7 @@ defmodule ImaginativeRestoration.Sketches.SweeperTest do
     end
 
     test "fails a stuck :generating sketch when Replicate reports failed and retries are exhausted" do
-      stuck_at = DateTime.add(DateTime.utc_now(), -600, :second)
+      stuck_at = DateTime.shift(DateTime.utc_now(), minute: -10)
       sketch = create_sketch_in_state(:generating, updated_at: stuck_at, retry_count: Sketch.max_retries())
 
       Req.Test.stub(Replicate, fn conn ->
@@ -116,7 +116,7 @@ defmodule ImaginativeRestoration.Sketches.SweeperTest do
     end
 
     test "leaves a stuck sketch alone when Replicate says it's still processing" do
-      stuck_at = DateTime.add(DateTime.utc_now(), -600, :second)
+      stuck_at = DateTime.shift(DateTime.utc_now(), minute: -10)
       sketch = create_sketch_in_state(:generating, updated_at: stuck_at)
 
       Req.Test.stub(Replicate, fn conn ->
@@ -130,7 +130,7 @@ defmodule ImaginativeRestoration.Sketches.SweeperTest do
     end
 
     test "records :errored when Replicate API returns an HTTP error" do
-      stuck_at = DateTime.add(DateTime.utc_now(), -600, :second)
+      stuck_at = DateTime.shift(DateTime.utc_now(), minute: -10)
       _sketch = create_sketch_in_state(:generating, updated_at: stuck_at)
 
       Req.Test.stub(Replicate, fn conn ->

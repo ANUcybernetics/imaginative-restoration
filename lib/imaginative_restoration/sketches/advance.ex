@@ -103,7 +103,8 @@ defmodule ImaginativeRestoration.Sketches.Advance do
     {:ok, :ignored}
   end
 
-  defp handle_failure(%Sketch{state: state} = sketch, payload, status) when state in [:generating, :removing_background] do
+  defp handle_failure(%Sketch{state: state} = sketch, payload, status)
+       when state in [:generating, :removing_background] do
     error_text = error_message(payload, status)
     max = Sketch.max_retries()
 

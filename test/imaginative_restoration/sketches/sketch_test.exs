@@ -61,7 +61,7 @@ defmodule ImaginativeRestoration.Sketches.SketchTest do
       now = DateTime.utc_now()
 
       for delta_seconds <- [5 * 60, 60 * 60, 24 * 60 * 60] do
-        cutoff = DateTime.add(now, -delta_seconds, :second)
+        cutoff = DateTime.shift(now, second: -delta_seconds)
 
         count =
           Sketch
@@ -74,7 +74,7 @@ defmodule ImaginativeRestoration.Sketches.SketchTest do
     end
 
     test "far-future window returns no rows" do
-      far_future = DateTime.add(DateTime.utc_now(), 100 * 365 * 24, :hour)
+      far_future = DateTime.shift(DateTime.utc_now(), day: 36_500)
 
       count =
         Sketch

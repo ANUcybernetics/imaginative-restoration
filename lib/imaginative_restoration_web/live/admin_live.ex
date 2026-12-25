@@ -20,8 +20,8 @@ defmodule ImaginativeRestorationWeb.AdminLive do
     <div class="p-4 space-y-6 text-white">
       <!-- Header -->
       <h1 class="text-2xl font-bold">Admin Dashboard</h1>
-      
-    <!-- Live Webcam with Crop Box and Frame Differences -->
+
+      <!-- Live Webcam with Crop Box and Frame Differences -->
       <div class="bg-gray-800 p-4 rounded-lg">
         <h2 class="text-lg font-semibold mb-4">Live Webcam Configuration</h2>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -95,8 +95,8 @@ defmodule ImaginativeRestorationWeb.AdminLive do
           </div>
         </div>
       </div>
-      
-    <!-- System Information -->
+
+      <!-- System Information -->
       <div class="bg-gray-800 p-4 rounded-lg">
         <h2 class="text-lg font-semibold mb-4">System Information</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -119,8 +119,8 @@ defmodule ImaginativeRestorationWeb.AdminLive do
             <p class="text-2xl font-mono">{@total_sketches}</p>
           </div>
         </div>
-        
-    <!-- Processed Sketches Statistics -->
+
+        <!-- Processed Sketches Statistics -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-gray-900 p-3 rounded">
             <h3 class="text-sm font-medium text-gray-400">Processed (5 min)</h3>
@@ -138,8 +138,8 @@ defmodule ImaginativeRestorationWeb.AdminLive do
           </div>
         </div>
       </div>
-      
-    <!-- Recent Sketches -->
+
+      <!-- Recent Sketches -->
       <div class="bg-gray-800 p-4 rounded-lg">
         <div class="flex justify-between items-center mb-4">
           <h2 class="text-lg font-semibold">Recent Sketch Pipeline Results</h2>
@@ -186,8 +186,8 @@ defmodule ImaginativeRestorationWeb.AdminLive do
           </div>
         </div>
       </div>
-      
-    <!-- Prompt Examples -->
+
+      <!-- Prompt Examples -->
       <div class="bg-gray-800 p-4 rounded-lg">
         <h2 class="text-lg font-semibold mb-4">Example Prompts</h2>
         <ul class="list-disc list-inside space-y-1">
@@ -364,7 +364,7 @@ defmodule ImaginativeRestorationWeb.AdminLive do
     now = DateTime.utc_now()
 
     # Count processed sketches in last 5 minutes
-    five_min_ago = DateTime.add(now, -5, :minute)
+    five_min_ago = DateTime.shift(now, minute: -5)
 
     count_5_min =
       Sketch
@@ -373,7 +373,7 @@ defmodule ImaginativeRestorationWeb.AdminLive do
       |> Ash.count!()
 
     # Count processed sketches in last hour
-    one_hour_ago = DateTime.add(now, -1, :hour)
+    one_hour_ago = DateTime.shift(now, hour: -1)
 
     count_hour =
       Sketch
@@ -382,7 +382,7 @@ defmodule ImaginativeRestorationWeb.AdminLive do
       |> Ash.count!()
 
     # Count processed sketches in last 24 hours
-    one_day_ago = DateTime.add(now, -24, :hour)
+    one_day_ago = DateTime.shift(now, day: -1)
 
     count_24h =
       Sketch

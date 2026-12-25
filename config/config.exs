@@ -50,7 +50,7 @@ config :imaginative_restoration,
   # Safety net: LiveView clears its in-flight submission lock if a sketch
   # broadcast never arrives. Sweeper handles the DB side after 5 min; this
   # is the matching LV-side timeout.
-  lock_timeout_ms: to_timeout(second: 420),
+  lock_timeout_ms: to_timeout(minute: 7),
   # Operating hours for the installation. The server drops frames received
   # outside these hours, and the watchdog uses the same gate to decide
   # whether silence is unexpected. See ImaginativeRestoration.OperatingHours.
